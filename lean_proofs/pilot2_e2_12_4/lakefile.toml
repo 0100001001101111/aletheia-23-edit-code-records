@@ -1,0 +1,16 @@
+name = "pilot2_edit_codes_d4"
+version = "0.1.0"
+defaultTargets = ["Warmup", "Conjectures", "ProofAudit"]
+moreLeanArgs = ["-j1"]
+
+[[lean_lib]]
+name = "Spec"
+
+[[lean_lib]]
+name = "Warmup"
+
+[[lean_lib]]
+name = "Conjectures"
+
+[[lean_lib]]
+name = "ProofAudit"

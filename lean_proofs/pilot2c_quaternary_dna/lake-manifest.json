@@ -1,0 +1,6 @@
+{"version": "1.3.0",
+ "packagesDir": ".lake/packages",
+ "packages": [],
+ "name": "pilot2c_dna_q4_orbit_sweep",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}

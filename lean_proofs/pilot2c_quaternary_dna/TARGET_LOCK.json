@@ -1,0 +1,41 @@
+{
+  "schema": "aletheia.basanos_lean_target_lock.v1",
+  "route_id": "PILOT2C-DNA-Q4-ORBIT-SWEEP",
+  "claim_authority": "NONE",
+  "locked_utc": "2026-12-14T12:23:37.666779+00:00",
+  "target_name": "Pilot2C_DNA_Q4_OrbitSweep_Top6Records",
+  "primary_source": "https://abrahamyeung.com/edit-codes/ (2026-12-05)",
+  "locked_theorems": [
+    "AletheiaSpec.ImpostorControlProp",
+    "AletheiaSpec.WfEquivProp",
+    "AletheiaSpec.CalibrationE4_8_6_16Prop",
+    "AletheiaSpec.RecordE4_10_5_268Prop",
+    "AletheiaSpec.RecordE4_9_5_112Prop",
+    "AletheiaSpec.RecordE4_13_8_64Prop",
+    "AletheiaSpec.RecordE4_11_6_148Prop",
+    "AletheiaSpec.RecordE4_12_7_88Prop",
+    "AletheiaSpec.RecordE4_14_9_40Prop"
+  ],
+  "artifacts_sha256": {
+    "SOURCE.tex": {
+      "sha256": "6ce37beffa4419742c391d570c96756298ff0334061a87983e8da69ac0686bd3",
+      "bytes": 2648
+    },
+    "Spec.lean": {
+      "sha256": "e7f2a664a9ea4ae8a0dbd9f64fa6bd15467f1c6fd1bd965baae3c96b39923a91",
+      "bytes": 52968
+    },
+    "ProofAudit.lean": {
+      "sha256": "5190796cd05369f6f9f062122e2fc5c7beb614169f0b29eb8458f8f493a92b46",
+      "bytes": 2747
+    },
+    "lean-toolchain": {
+      "sha256": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+      "bytes": 25
+    },
+    "STATEMENT_FAITHFULNESS.md": {
+      "sha256": "eede3351075a0105631126c169999aea1e012027742b7afcddc06747b8a7a85b",
+      "bytes": 2617
+    }
+  }
+}

@@ -1,0 +1,32 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\title{Pilot 2B: Symmetry-Orbit Lower-Bound Records on Fixed- and Variable-Length Edit-Distance Codes}
+\begin{document}
+\maketitle
+
+\section*{Primary Source}
+Abraham Yeung, \emph{Bounds on edit-metric codes}, \texttt{https://abrahamyeung.com/edit-codes/} (snapshot 2026-12-05),
+extending Sheridan Houghten's edit-distance code tables.
+
+\section*{Definitions}
+Let $\Sigma_q = \{0, \dots, q-1\}$ for $q \in \{2, 3\}$. The unit-cost Levenshtein edit distance $d_L(u, v)$ between
+two words $u, v \in \Sigma_q^*$ is the minimum number of single-character substitutions, deletions, or insertions transforming $u$ into $v$.
+\begin{itemize}
+  \item $E_q(n, d)$ is the maximum size of a fixed-length code $C \subseteq \Sigma_q^n$ with $d_L(u, v) \ge d$ for all distinct $u, v \in C$.
+  \item $V_q(n, d)$ is the maximum size of a variable-length code $C \subseteq \bigcup_{k=0}^n \Sigma_q^k$ with $d_L(u, v) \ge d$ for all distinct $u, v \in C$.
+\end{itemize}
+
+\section*{Locked Theorems}
+\begin{enumerate}
+  \item \textbf{Impostor Control:} The words $0101$ and $1010$ have Hamming distance $4$ yet Levenshtein distance $\le 2$.
+  \item \textbf{Universal Wagner--Fischer Equivalence:} For all $u, v \in \Sigma_3^*$ and all $k \in \mathbb{N}$,
+        $\mathrm{EditLe}(k, u, v) \iff \mathrm{wfDist}(u, v) \le k$.
+  \item \textbf{Calibration Baseline:} $E_3(7, 4) \ge 22$ (reproducing Yeung's published 2026-10-30 witness, sorted SHA-256 \texttt{sha256:d12a99d782914093141867e5d7d4ff2079a833407fd7bbee4bcc8ed96b3add43}).
+  \item \textbf{Record 1:} $E_3(8, 4) \ge 51$ (+6 over live bound $45$, upper bound $72$; sorted SHA-256 \texttt{sha256:4990c34593a76cac6a079990f3870155b0f1696c4b6329167186fab53ee9e354}).
+  \item \textbf{Record 2:} $E_3(9, 4) \ge 105$ (+8 over live bound $97$, upper bound $216$; sorted SHA-256 \texttt{sha256:50e1311bab3872dc277d5c65d6ba42f283c6a9a7eaf7f073b8b99a125655ada4}).
+  \item \textbf{Record 3:} $E_3(10, 4) \ge 231$ (+17 over live bound $214$, upper bound $648$; sorted SHA-256 \texttt{sha256:0ebb578eb77074a4b4ce7ab51a951a128faa1a75d375ed1241d8fe60853630fe}).
+  \item \textbf{Record 4:} $E_2(16, 5) \ge 80$ (+10 over live bound $70$; sorted SHA-256 \texttt{sha256:d44a23f531606755292828ba5cd6b96f47c2128ac5caa18bcd8caf7d49edac73}).
+  \item \textbf{Record 5:} $V_2(12, 4) \ge 68$ (+1 over live bound $67$, upper bound $207$; sorted SHA-256 \texttt{sha256:53500e7ff0ecf8b6480e67cc7b53bb1a29f63b56df6a28576db8052adce8ea01}).
+  \item \textbf{Record 6:} $V_3(8, 4) \ge 55$ (+6 over live bound $49$, upper bound $130$; sorted SHA-256 \texttt{sha256:9c446ed1b5569d25a294009f3df48fc4e18fae8f2902aa379d2139d6e9315beb}).
+\end{enumerate}
+\end{document}

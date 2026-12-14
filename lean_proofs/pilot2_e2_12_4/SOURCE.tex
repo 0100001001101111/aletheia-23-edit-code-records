@@ -1,0 +1,34 @@
+% Basanos Lean 4.36.0 Strict Math Referee — Verbatim Source Statement
+% Route ID: PILOT2-EDIT2-12-4-SIZE56
+% Target:   Pilot2_EditCodes_E2_12_4_Size56
+% External Table: https://abrahamyeung.com/edit-codes/ (updated 2026-12-05)
+%   E_2(11, 4): 33--42 (published witness sha256 = ae414fe2fffabe7f018c5483a7ab6fcced7e1ff0f1e79c1cf5d33cac591f0dc7)
+%   E_2(12, 4): 55--84 (published witness sha256 = 96075d21863f1270db0fbe01c1596fa85143234d7fafc4ca950f0c9b5f6939f3)
+% New Candidate Witness E_2(12, 4) >= 56:
+%   sorted codewords sha256 = 5adffd4702d78c75cc2df759568520ea5cdf7fcfd9a0e5e44b856304d6592658
+
+\section*{Exact Levenshtein Edit Distance Semantics}
+For binary words $u, v \in \{0, 1\}^*$, a single unit-cost edit step $u \to_1 w$ is either:
+\begin{enumerate}
+  \item a substitution $p \cdot a \cdot s \to p \cdot b \cdot s$,
+  \item a deletion $p \cdot a \cdot s \to p \cdot s$, or
+  \item an insertion $p \cdot s \to p \cdot a \cdot s$,
+\end{enumerate}
+for arbitrary prefix $p$, suffix $s$, and bits $a, b \in \{0, 1\}$.
+We write $\mathrm{EditLe}(k, u, v)$ if $v$ is reachable from $u$ in at most $k$ single-character edits.
+Thus $\neg \mathrm{EditLe}(3, u, v)$ holds if and only if the Levenshtein edit distance satisfies $d_L(u, v) \ge 4$.
+
+\section*{Locked Target Theorems}
+\begin{enumerate}
+  \item \textbf{Impostor Calibration Control} (\texttt{ImpostorControlProp}):
+        The words $0101$ and $1010$ have Hamming distance $4$ yet satisfy $\mathrm{EditLe}(2, 0101, 1010)$ (edit distance $\le 2$).
+  \item \textbf{Exact Alignment Characterization} (\texttt{AlignmentEquivProp}):
+        For all equal-length binary words $u, v \in \{0, 1\}^n$,
+        $\mathrm{EditLe}(3, u, v) \iff \bigl(d_H(u, v) \le 3 \lor \exists u' \in \mathrm{Del}_1(u),\, \exists v' \in \mathrm{Del}_1(v),\, d_H(u', v') \le 1\bigr)$.
+  \item \textbf{Published Calibration Witness} (\texttt{CalibrationYeungN11Size33Prop}):
+        Yeung's published 33-word list \texttt{yeungCode33} satisfies $|C| = 33$, every word has length $11$, and for all $i \ne j < 33$, $\neg \mathrm{EditLe}(3, C_i, C_j)$. (Classified \texttt{REDISCOVERY\_NOT\_NOVEL} at adjudication.)
+  \item \textbf{New Lower-Bound Record Candidate} (\texttt{RecordE2\_12\_4\_Size56Prop}):
+        The explicit 56-word binary list \texttt{code56} (sorted SHA-256 \texttt{sha256:5adffd4702d78c75cc2df759568520ea5cdf7fcfd9a0e5e44b856304d6592658}) satisfies $|C| = 56$, every word has length $12$, and for all $i \ne j < 56$, $\neg \mathrm{EditLe}(3, C_i, C_j)$, proving $E_2(12, 4) \ge 56$ (strictly improving the published lower bound $55$).
+  \item \textbf{Klein Four-Group and Even-Weight Structure} (\texttt{Code56V4SymmetryProp}):
+        Every word $w \in \texttt{code56}$ has even Hamming weight and its reversal, bitwise complement, and reverse-complement all belong to \texttt{code56}.
+\end{enumerate}

@@ -1,0 +1,31 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\title{Pilot 2C: Quaternary DNA ($q = 4$) $S_4 \times \mathbb{Z}_2$ Symmetry-Orbit Lower-Bound Records on Edit-Distance Codes}
+\begin{document}
+\maketitle
+
+\section*{Primary Source}
+Abraham Yeung, \emph{Bounds on edit-metric codes}, \texttt{https://abrahamyeung.com/edit-codes/} (live 2026-12-05 snapshot),
+extending Sheridan Houghten's quaternary edit-distance code tables.
+
+\section*{Definitions}
+Let $\Sigma_4 = \{0, 1, 2, 3\}$ represent the quaternary DNA alphabet $\{A, C, G, T\}$.
+The unit-cost Levenshtein edit distance $d_L(u, v)$ between two words $u, v \in \Sigma_4^*$ is the minimum number
+of single-character substitutions, deletions, or insertions transforming $u$ into $v$.
+$E_4(n, d)$ denotes the maximum cardinality of a fixed-length code $C \subseteq \Sigma_4^n$ satisfying
+$d_L(u, v) \ge d$ for all distinct $u, v \in C$.
+
+\section*{Locked Theorems}
+\begin{enumerate}
+  \item \textbf{Impostor Control:} The words $0101$ and $1010$ have Hamming distance $4$ yet Levenshtein distance $\le 2$.
+  \item \textbf{Universal Quaternary Wagner--Fischer Equivalence:} For all $u, v \in \Sigma_4^*$ and all $k \in \mathbb{N}$,
+        $\mathrm{EditLe}(k, u, v) \iff \mathrm{wfDist}(u, v) \le k$.
+  \item \textbf{Calibration Baseline:} $E_4(8, 6) \ge 16$ (reproducing Yeung's live bound $16$, sorted SHA-256 \texttt{sha256:07ba9058c574eb683787e0ff33a1b12a8f4b9a37c812f20c20cee86252867adc}).
+  \item \textbf{Record 1:} $E_4(10, 5) \ge 268$ (+19 over live bound $249$; A_4 x Z_2-invariant, 14 orbits; sorted SHA-256 \texttt{sha256:70d28cf19ba434c14ec311346eb60d0f1dda1e393f70ec72d4e6b6247e1139f1}).
+  \item \textbf{Record 2:} $E_4(9, 5) \ge 112$ (+12 over live bound $100$; A_4-invariant, 10 orbits; sorted SHA-256 \texttt{sha256:8b7ee77983fdf914405733e9ffbab28bc35b2218b65713ca901202f86a6c9e63}).
+  \item \textbf{Record 3:} $E_4(13, 8) \ge 64$ (+10 over live bound $54$; S_4^twist-invariant, 4 orbits; sorted SHA-256 \texttt{sha256:1cfcc659ff32920e9aaecc8fc636287b5344763bd163ccf1b0c026d465047fc0}).
+  \item \textbf{Record 4:} $E_4(11, 6) \ge 148$ (+9 over live bound $139$; S_4^twist-invariant, 9 orbits; sorted SHA-256 \texttt{sha256:a09cf9910e54d6f408a04b8c3ac033d0fe31ffbdd19fbe93b2ba99d7a70daa00}).
+  \item \textbf{Record 5:} $E_4(12, 7) \ge 88$ (+9 over live bound $79$; A_4 x Z_2-invariant, 5 orbits; sorted SHA-256 \texttt{sha256:e8f6b5deffa2c40bb22e0dffe8de8b12f40563af925f09f4bc07e20e952e1a1e}).
+  \item \textbf{Record 6:} $E_4(14, 9) \ge 40$ (+3 over live bound $37$; A_4 x Z_2-invariant, 3 orbits; sorted SHA-256 \texttt{sha256:e9f1bf1c2fd0e5312825071cbf2fafe06d25a8a7a192a1fe76c762d440c35cc0}).
+\end{enumerate}
+\end{document}
